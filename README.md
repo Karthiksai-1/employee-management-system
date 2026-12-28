@@ -15,6 +15,20 @@ employee-management-system/
 └── .gitignore        # Ignored local/environment files
 ```
 
+## Getting Started
+
+```bash
+git clone https://github.com/Karthiksai-1/employee-management-system.git
+cd employee-management-system
+python main.py
+```
+
+## Git Workflow Conventions
+
+- Protect `main` and develop every feature on a dedicated `feature-*` branch.
+- Sync with `git fetch origin` and `git rebase origin/main` prior to Pull Requests.
+- Keep secrets in `.env` (excluded via `.gitignore`) and never commit credentials.
+
 ## Author
 
 - **Name:** Nirudi Sai Karthikeya
