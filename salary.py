@@ -37,3 +37,20 @@ class SalaryCalculator:
         tax = round(gross * tax_rate, 2)
         net = round(gross - tax, 2)
         return {"gross": gross, "tax": tax, "net": net}
+
+    def format_payslip(
+        self,
+        emp_name: str,
+        annual_base: float,
+        performance_pct: float = 0.0,
+        tax_rate: float = DEFAULT_TAX_RATE,
+    ) -> str:
+        """Generate a human-readable annual and monthly payslip summary."""
+        bonus = self.calculate_bonus(annual_base, performance_pct)
+        breakdown = self.calculate_net_salary(annual_base, bonus, tax_rate)
+        monthly_net = round(breakdown["net"] / 12.0, 2)
+        return (
+            f"Payslip ({emp_name}): Base=${annual_base:,.2f}, Bonus=${bonus:,.2f}, "
+            f"Tax=${breakdown['tax']:,.2f}, Annual Net=${breakdown['net']:,.2f} "
+            f"(Monthly Net=${monthly_net:,.2f})"
+        )
